@@ -29,7 +29,7 @@ services:
     profiles: ["api"]
 
   prometheus:
-    image: prom/prometheus:v3.15.1
+    image: prom/prometheus:v3.17.0
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.retention.time=7d
@@ -41,7 +41,7 @@ services:
       - "host.docker.internal:host-gateway"  # scrape `llm-router serve` running on the host
 
   grafana:
-    image: grafana/grafana:13.2.6
+    image: grafana/grafana:13.4.1
     depends_on:
       - prometheus
     environment:
