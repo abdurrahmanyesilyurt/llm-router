@@ -19,6 +19,13 @@ re-run, and the README reports where the ideas fail as well as where they work.
 | **Evaluation** | 87 dev + 32 held-out cache pairs, 122 labelled prompts (half Turkish), offline router eval, live quality-vs-cost harness with an Opus judge |
 | **Quality** | 126 pytest tests (7 against a real Redis 8 via Testcontainers), ruff, GitHub Actions with a `redis:8` service container |
 
+![Grafana dashboard with cost per request, cache hit rate, p95 latency, tier mix and tokens by model](docs/images/dashboard.png)
+
+*The provisioned dashboard during a three-minute local run: the prompts from `eval/`, sent in random order to the offline
+stub. Routing, cache and guard decisions are real; answers and token counts come from the stub, so cost and latency are not
+Claude's. The hit rate is high because the same prompts repeat. Measured results are in
+[Evaluation results](#evaluation-results).*
+
 ## Request flow
 
 ```mermaid
