@@ -12,7 +12,7 @@ requires-python = ">=3.12"
 dependencies = [
   "anthropic>=2.10",
   "fastapi>=0.164",
-  "uvicorn[standard]>=0.54",
+  "uvicorn[standard]>=0.58.0",
   "redis>=6.4",
   "fastembed>=0.9",
   "numpy>=2.2",
