@@ -1,4 +1,6 @@
 # Monthly and grouped, so updates arrive as one small PR per ecosystem.
+# Major versions, and new minor lines of the base images (Python 3.13, .NET 10), are moved by hand.
+# Security updates are not affected by the ignore rules.
 version: 2
 updates:
   - package-ecosystem: pip
@@ -10,6 +12,9 @@ updates:
       pip:
         patterns: ['*']
         update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: docker
     directory: /
     schedule:
@@ -19,6 +24,9 @@ updates:
       docker:
         patterns: ['*']
         update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: docker-compose
     directory: /
     schedule:
@@ -28,6 +36,9 @@ updates:
       docker-compose:
         patterns: ['*']
         update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
