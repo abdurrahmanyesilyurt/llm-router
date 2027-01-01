@@ -16,7 +16,7 @@ dependencies = [
   "redis>=6.4",
   "fastembed>=0.10.0",
   "numpy>=2.2",
-  "prometheus-client>=0.22",
+  "prometheus-client>=0.27.0",
   "pydantic-settings>=2.16.4",
 ]
 
